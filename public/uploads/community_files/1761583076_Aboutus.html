@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - TiPeed Forum</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      text-decoration: none;
+    }
+    
+    body { 
+      background: #f9fafb; 
+      color: #222; 
+      text-decoration: none;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      border-bottom: 1px solid #eee;
+      background: #000000;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #f5b301;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #ddd;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-links a.active {
+      border-bottom: 2px solid #fff;
+      padding-bottom: 4px;
+      color: #fff;
+    }
+
+    /* Glassy Search Bar */
+    .search-bar {
+      display: flex;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 5px 15px;
+      align-items: center;
+      transition: all 0.3s ease;
+      width: 50%;
+    }
+
+    .search-bar:focus-within {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+    }
+
+    .search-bar i {
+      margin-right: 10px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .search-bar input {
+      background: transparent;
+      border: none;
+      color: white;
+      padding: 8px 0;
+      width: 100%;
+      outline: none;
+    }
+
+    .search-bar input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Layout */
+    .layout { 
+      display: flex; 
+      height: calc(100vh - 70px); 
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      height: 100%;
+      width: 70px;
+      background: #fff;
+      border-right: 1px solid #eee;
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .sidebar.expanded {
+      width: 260px;
+    }
+
+    .profile-section {
+      display: flex;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+    }
+
+    .profile-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f5b301;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: bold;
+      margin-right: 12px;
+    }
+
+    .profile-info {
+      flex: 1;
+      white-space: nowrap;
+      opacity: 1;
+      padding-left: 8px;
+    }
+
+    .menu-section {
+      padding: 2px 0;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 20px;
+      color: #1c1c1c;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .menu-item:hover {
+      background-color: #4d4d4d;
+      color: white;
+    }
+
+    .menu-icon {
+      width: 20px;
+      margin-right: 12px;
+      text-align: center;
+      color: #878a8c;
+      font-size: 18px;
+    }
+
+    .sidebar:not(.expanded) .profile-info,
+    .sidebar:not(.expanded) .menu-text {
+      opacity: 0;
+      width: 0;
+      padding: 0;
+    }
+
+    /* Right Sidebar */
+    .friends-sidebar {
+      width: 70px; 
+      background: #fff; 
+      border-left: 1px solid #eee; 
+      transition: all 0.3s ease; 
+      overflow: hidden; 
+      height: 100%;
+    }
+    
+    .friend-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      padding: 16px 20px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+    }
+    
+    .friend-header i {
+      color: #f5b301;
+      margin-right: 10px;
+    }
+    
+    .friends-sidebar.expanded { 
+      width: 200px; 
+      padding: 0px; 
+    }
+    
+    .friend { 
+      display: flex; 
+      align-items: center; 
+      margin-bottom: 12px; 
+      cursor: pointer; 
+      justify-content: center; 
+    }
+    
+    .friend img { 
+      width: 40px; 
+      height: 40px; 
+      border-radius: 50%; 
+      margin-right: 12px; 
+    }
+    
+    .friend span { 
+      font-size: 14px; 
+      font-weight: 500; 
+    }
+    
+    .friends-sidebar:not(.expanded) h3,
+    .friends-sidebar:not(.expanded) .friend span { 
+      display: none; 
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background-color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* About Us Content */
+    .about-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .about-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .about-header h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .about-header p {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .section {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f5b301;
+    }
+
+    .section-content {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .meaning-section {
+      background: linear-gradient(135deg, #f5b301, #e0a500);
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .meaning-title {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+    }
+
+    .meaning-content {
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    .developers-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .developer-card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .developer-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .developer-photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 20px;
+      border: 4px solid #f5b301;
+    }
+
+    .developer-name {
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .developer-role {
+      font-size: 1.1rem;
+      color: #f5b301;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .developer-bio {
+      font-size: 1rem;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .developers-section {
+        grid-template-columns: 1fr;
+      }
+      
+      .about-header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="logo">TiPeed</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="#">Thread</a>
+      <a href="#">Community</a>
+      <a href="#" class="active">About Us</a>
+    </div>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search Topics">
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="layout">
+    <!-- Left Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="profile-section" id="toggleSidebar">
+        <div class="profile-avatar">JD</div>
+        <div class="profile-info">
+          <div class="profile-name">John Doe</div>
+          <div class="profile-course">BSIT</div>
+        </div>
+      </div>
+
+      <div class="menu-section">
+        <div class="menu-item"><div class="menu-icon"><i class="fas fa-user"></i></div><div class="menu-text">Profile</div></div>
+        <div class="menu-item"><div class="menu-icon"><i class="fas fa-home"></i></div><div class="menu-text">Home</div></div>
+        <div class="menu-item"><div class="menu-icon"><i class="fas fa-comments"></i></div><div class="menu-text">Course Chat</div></div>
+        <div class="menu-item"><div class="menu-icon"><i class="fas fa-users"></i></div><div class="menu-text">Community</div></div>
+        <div class="menu-item"><div class="menu-icon"><i class="fas fa-calendar-alt"></i></div><div class="menu-text">Calendar</div></div>
+        <div class="menu-item"><div class="menu-icon"><i class="fas fa-cog"></i></div><div class="menu-text">Settings</div></div>
+        <div class="menu-item"><div class="menu-icon"><i class="fas fa-question-circle"></i></div><div class="menu-text">Help</div></div>
+        <div class="menu-item"><div class="menu-icon"><i class="fas fa-sign-out-alt"></i></div><div class="menu-text">Log Out</div></div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="about-container">
+        <div class="about-header">
+          <h1>About TiPeed</h1>
+          <p>A Platform-Based Web Forum for Collaborative Academic Discussions Among CCS Students</p>
+        </div>
+
+        <div class="meaning-section">
+          <h2 class="meaning-title">This is what TiPeed Means:</h2>
+          <p class="meaning-content">TiPeed stands for <strong>TI</strong> (Technological Institute of the Philippines) <strong>Pee</strong> (Peer-to-Peer) <strong>d</strong> (Discussions). It represents our mission to facilitate peer-to-peer academic discussions within the TIP community.</p>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Purpose</h2>
+          <div class="section-content">
+            <p>TiPeed is envisioned as a robust web-based forum platform tailored for the unique academic needs of CCS students at TIP. It will serve as a central hub for all course-related discussions, moving away from fragmented conversations on informal messaging apps.</p>
+            <p>The platform will feature a clear, intuitive interface, allowing students to easily navigate between different courses and subjects. Each course will have its own dedicated section, where students can initiate new discussion threads, ask questions, share relevant resources, and engage in peer-to-peer learning.Special attention will be given to supporting technical and programming-related discussions, including functionalities for code sharing and troubleshooting, which are crucial for computer studies students.</p>
+          </div>
+        </div>
+
+
+        <h2 class="section-title" style="text-align: center; margin-top: 40px;">Meet Our Development Team</h2>
+        <div class="developers-section">
+          <div class="developer-card">
+            <img src="https://via.placeholder.com/150" alt="Developer 1" class="developer-photo">
+            <h3 class="developer-name">Johan Gallardo</h3>
+
+            <p class="developer-bio">Pogi.</p>
+          </div>
+          
+          <div class="developer-card">
+            <img src="https://via.placeholder.com/150" alt="Developer 2" class="developer-photo">
+            <h3 class="developer-name">Jhanmatt Gappi</h3>
+            <p class="developer-bio">Pogi.</p>
+          </div>
+          
+          <div class="developer-card">
+            <img src="https://via.placeholder.com/150" alt="Developer 3" class="developer-photo">
+            <h3 class="developer-name">Darren Penarroyo</h3>
+            <p class="developer-bio">Pogi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+  <script>
+    // Left sidebar toggle
+    const sidebar = document.getElementById('sidebar');
+    const toggleSidebar = document.getElementById('toggleSidebar');
+    toggleSidebar.addEventListener('click', () => sidebar.classList.toggle('expanded'));
+
+
+  </script>
+</body>
+</html>
